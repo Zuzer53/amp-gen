@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Runtime output and large artefacts — regenerate by running the app
+logs/
+data/cache/
+data/exports/
+data/trained_models/*.joblib
+data/trained_models/*.metrics.json
+
+# Datasets you download yourself (see README section 5)
+data/reference_peptides/*.csv
+data/negative_peptides/*.csv
+
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/

@@ -1,0 +1,41 @@
+# Maps a target pathogen to the tag used to filter the reference peptide
+# database for retrieval-conditioned generation (see generation/retrieval_conditioner.py).
+#
+# IMPORTANT: this replaces the old "seed motif per pathogen" approach.
+# The tag below is only used to *filter real annotated peptides* from the
+# reference database (data/reference_peptides/) that have documented activity
+# against that organism/genus. If fewer than
+# generation.min_annotated_peptides_for_conditioning peptides match, the
+# pipeline automatically falls back to unconditioned generation and the UI
+# must say so explicitly.
+
+pathogens:
+  fusarium_oxysporum:
+    display_name: "Fusarium oxysporum"
+    activity_tag: "antifungal"
+    organism_tags: ["fusarium", "fungal"]
+
+  botrytis_cinerea:
+    display_name: "Botrytis cinerea"
+    activity_tag: "antifungal"
+    organism_tags: ["botrytis", "fungal"]
+
+  candida_albicans:
+    display_name: "Candida albicans"
+    activity_tag: "antifungal"
+    organism_tags: ["candida", "fungal"]
+
+  aspergillus_niger:
+    display_name: "Aspergillus niger"
+    activity_tag: "antifungal"
+    organism_tags: ["aspergillus", "fungal"]
+
+  magnaporthe_oryzae:
+    display_name: "Magnaporthe oryzae (rice blast)"
+    activity_tag: "antifungal"
+    organism_tags: ["magnaporthe", "fungal"]
+
+  general_antifungal:
+    display_name: "General antifungal (no specific target organism)"
+    activity_tag: "antifungal"
+    organism_tags: ["fungal"]

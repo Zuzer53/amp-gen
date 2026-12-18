@@ -1,0 +1,31 @@
+# Safety-module thresholds. All safety checks in this v2 are transparent,
+# documented proxies unless a real trained model file is present under
+# data/trained_models/ (see safety/README_MODELS.md for what to drop in).
+
+hemolysis:
+  # Proxy heuristic based on net charge + hydrophobic moment, calibrated loosely
+  # against published hemolytic-peptide trends (Chaudhary et al. 2016, HemoPI).
+  # Replace with a real HemoPI/HemoPI2 model file for production use.
+  high_risk_charge_threshold: 6.0
+  high_risk_hydrophobicity_threshold: 0.55
+  safe_score_floor: 0.3
+
+toxicity:
+  # Proxy heuristic. Replace with ToxinPred/ToxinPred2 model for production use.
+  high_risk_hydrophobicity_threshold: 0.6
+  safe_score_floor: 0.3
+
+phytotoxicity_proxy:
+  # NOTE: no mature validated public model for peptide phytotoxicity exists as of
+  # this writing. This is an explicitly-labeled proxy flag, not a validated score.
+  extreme_charge_threshold: 9.0
+  extreme_hydrophobicity_threshold: 0.65
+
+aggregation:
+  # Simple hydrophobic-stretch scan (TANGO/AGGRESCAN-style heuristic proxy).
+  min_stretch_length: 5
+  hydrophobicity_window_threshold: 0.5
+
+protease_stability:
+  # Rule-based cleavage-site density proxy (trypsin/chymotrypsin-like motifs).
+  max_acceptable_site_density: 0.15

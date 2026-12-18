@@ -1,0 +1,49 @@
+# Multi-objective ranking configuration.
+# Every component is normalized to [0,1] before weighting.
+# "gate: true" components exclude a candidate from the default ranked list if they
+# fall below "threshold", regardless of weight (see ranking/scoring_engine.py).
+#
+# Edit these values (or expose sliders in the UI) — never hardcode weights in code.
+
+components:
+  antifungal_probability:
+    weight: 0.25
+    direction: maximize
+    gate: false
+
+  novelty_score:
+    weight: 0.15
+    direction: maximize
+    gate: false
+
+  stability_score:
+    weight: 0.10
+    direction: maximize
+    gate: false
+
+  hydrophobic_moment_fit:
+    weight: 0.10
+    direction: maximize
+    gate: false
+
+  structure_confidence:
+    weight: 0.10
+    direction: maximize
+    gate: false
+
+  hemolysis_safety:
+    weight: 0.15
+    direction: maximize
+    gate: true
+    threshold: 0.5
+
+  toxicity_safety:
+    weight: 0.10
+    direction: maximize
+    gate: true
+    threshold: 0.5
+
+  aggregation_penalty:
+    weight: 0.05
+    direction: minimize
+    gate: false

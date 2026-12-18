@@ -1,0 +1,35 @@
+# AMP-GEN global settings
+# All paths, API endpoints, and model names live here — never hardcode in code.
+
+paths:
+  reference_peptides_dir: "data/reference_peptides"   # positive AMP sequences (APD3 / dbAMP / DRAMP)
+  negative_peptides_dir: "data/negative_peptides"      # curated real non-AMP peptides
+  cache_dir: "data/cache"
+  trained_models_dir: "data/trained_models"
+  logs_dir: "logs"
+
+generation:
+  esm2_model: "facebook/esm2_t12_35M_UR50D"
+  protgpt2_model: "nferruz/ProtGPT2"
+  default_length_min: 12
+  default_length_max: 40
+  default_num_candidates: 30
+  min_annotated_peptides_for_conditioning: 10   # below this -> fall back to unconditioned generation
+
+structure:
+  esmfold_api_url: "https://api.esmatlas.com/foldSequence/v1/pdb/"
+  request_timeout_seconds: 60
+  cache_predictions: true
+
+novelty:
+  identity_threshold_percent: 30.0
+  embedding_similarity_threshold: 0.85
+
+classifier:
+  model_type: "random_forest"   # random_forest | finetuned_esm2
+  cv_folds: 5
+  identity_cluster_threshold: 0.4   # sequences within 40% identity are clustered together before splitting
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
